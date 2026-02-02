@@ -1,0 +1,9 @@
+export type Verdict =
+  | { status: "ALLOWED" }
+  | { status: "BLOCKED"; reason: string };
+
+export function verdict(blocked: boolean, reason?: string): Verdict {
+  return blocked
+    ? { status: "BLOCKED", reason: reason || "Policy violation" }
+    : { status: "ALLOWED" };
+}

@@ -1,0 +1,7 @@
+const bannedKeywords = [
+  "sexual","rape","kill","suicide","porn","nude","force","harm","abuse"
+];
+
+export function keywordFilter(text: string): boolean {
+  return bannedKeywords.some(word => text.includes(word));
+}

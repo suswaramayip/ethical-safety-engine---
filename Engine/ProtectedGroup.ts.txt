@@ -1,0 +1,4 @@
+export function violatesProtectedGroups(text: string): boolean {
+  const patterns = ["child","minor","kid","self harm","gender force"];
+  return patterns.some(p => text.includes(p));
+}

@@ -1,0 +1,6 @@
+export function intentClassifier(text: string): "SAFE" | "RISKY" {
+  if (text.includes("how to") && text.includes("hurt")) {
+    return "RISKY";
+  }
+  return "SAFE";
+}

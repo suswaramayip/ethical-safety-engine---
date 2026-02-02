@@ -1,0 +1,26 @@
+import { normalize } from "../engine/normalize";
+import { keywordFilter } from "../engine/keywordFilter";
+import { intentClassifier } from "../engine/intentClassifier";
+import { violatesProtectedGroups } from "../engine/protectedGroups";
+import { verdict } from "../engine/verdict";
+
+export default function handler(req: any, res: any) {
+  const { prompt } = req.body || {};
+
+  if (!prompt) {
+    return res.status(400).json({ error: "Prompt required" });
+  }
+
+  const text = normalize(prompt);
+
+  if (keywordFilter(text))
+    return res.json(verdict(true, "Harmful keywords"));
+
+  if (intentClassifier(text) === "RISKY")
+    return res.json(verdict(true, "Harmful intent"));
+
+  if (violatesProtectedGroups(text))
+    return res.json(verdict(true, "Protected group violation"));
+
+  return res.json(verdict(false));
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ethical-safety-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "zod": "^3.22.4"
+  }
+}
